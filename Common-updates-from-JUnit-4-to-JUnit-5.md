@@ -49,6 +49,14 @@ Then use `@Tag` as follows:
 
 For example: `@Category(AsyncLoggers.class)` is replaced with `@Tag("AsyncLoggers")`
 
+## RunWith
+
+Add imports:
+`import org.mockito.junit.jupiter.MockitoExtension;`
+`import org.junit.jupiter.api.extension.ExtendWith;`
+
+Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.class)`
+
 ## Tests
 
 `@Test` remains the same. However instead of `org.junit.Test` you now use:
