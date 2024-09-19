@@ -16,33 +16,25 @@ assertTrue(messages != null && messages.size() > 0, "No messages returned");
 
 ## Before
 
-Import:
-
-`import org.junit.jupiter.api.BeforeEach`
+Import: `import org.junit.jupiter.api.BeforeEach`
 
 Replace `@Before` with `@BeforeEach`
 
 ## BeforeClass
 
-Import:
-
-`import org.junit.jupiter.api.BeforeAll`
+Import: `import org.junit.jupiter.api.BeforeAll`
 
 Replace `@BeforeClass` with `@BeforeAll`
 
 ## After
 
-Import:
-
-`import org.junit.jupiter.api.AfterEach`
+Import: `import org.junit.jupiter.api.AfterEach`
 
 Replace `@After` with `@AfterEach`
 
 ## AfterClass
 
-Import:
-
-`import org.junit.jupiter.api.AfterAll`
+Import: `import org.junit.jupiter.api.AfterAll`
 
 Replace `@AfterClass` with `@AfterAll`
 
