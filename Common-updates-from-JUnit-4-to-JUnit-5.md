@@ -34,6 +34,11 @@ Replace `@AfterClass` with `@AfterAll`
 
 Remove `@Category` because JUnit 5 doesn't support categories like JUnit 4. Instead, it uses tags (`@Tag`), which you can adapt based on your requirements.
 
+Import `@Tag`
+`import org.junit.jupiter.api.Tag;`
+
+Then use `@Tag` as follows:
+
 For example: `@Category(AsyncLoggers.class)` is replaced with `@Tag("AsyncLoggers")`
 
 ## Tests
