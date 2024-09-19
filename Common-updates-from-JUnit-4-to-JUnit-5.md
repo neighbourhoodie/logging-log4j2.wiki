@@ -71,7 +71,7 @@ Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.
 I'll explain this example:
 - Now the class has a new interface [`@LoggerContextSource`](https://github.com/neighbourhoodie/logging-log4j2/pull/2/files#diff-1efa97fc331dca7181bac5e18d3928d62996e2785969e1ac2a9c32a2227e7c0cR26), to which we pass the value of the config file (`value = "log4j2-jdbc-dbcp2.xml"`) and the `timeout` (the timeout value is from `LoggerContextRule.createShutdownTimeoutLoggerContextRule`)
 - In the test function, we no longer need to get the appender as it is provided as a parameter of the function. `@Named` is to specify which appender’s name you want to fetch. Before we did it like `final Appender appender = LCR.getAppender("databaseAppender");`, but now (I think) this function is inside the interface [`@LoggerContextSource`](https://github.com/neighbourhoodie/logging-log4j2/blob/2.x/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/LoggerContextSource.java), so we only need to specify the appender as a parameter in the test function `public void test(@Named("databaseAppender") final Appender appender) {`
-- 
+
 
 Please update this section when they request changes for the PR we'll do in their side, to reflect the end result they are looking for.
 
