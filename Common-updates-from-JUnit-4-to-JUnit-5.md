@@ -52,7 +52,9 @@ For example: `@Category(AsyncLoggers.class)` is replaced with `@Tag("AsyncLogger
 ## RunWith
 
 Add imports:
+
 `import org.mockito.junit.jupiter.MockitoExtension;`
+
 `import org.junit.jupiter.api.extension.ExtendWith;`
 
 Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.class)`
