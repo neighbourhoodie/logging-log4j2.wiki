@@ -3,7 +3,7 @@
 Update the import to 
 `org.junit.jupiter.api.Assertions`
 
-Note for any assertions with error messages, the message is moved as the second argument.
+**Note** for any assertions with error messages, the message is moved as the second argument.
 
 For example:
 ```java
