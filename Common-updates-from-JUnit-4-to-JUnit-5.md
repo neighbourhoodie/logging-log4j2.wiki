@@ -1,5 +1,3 @@
-# Common updates to convert JUnit 4 to 5
-
 ## Assertions
 
 Update the import to 
