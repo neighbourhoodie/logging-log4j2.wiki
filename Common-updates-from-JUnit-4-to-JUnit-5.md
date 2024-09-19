@@ -1,3 +1,9 @@
+## Tests
+
+`@Test` remains the same. However instead of `org.junit.Test` you now use:
+
+`org.junit.jupiter.api.Test`
+
 ## Assertions
 
 Update the import to 
@@ -58,9 +64,3 @@ Add imports:
 `import org.junit.jupiter.api.extension.ExtendWith;`
 
 Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.class)`
-
-## Tests
-
-`@Test` remains the same. However instead of `org.junit.Test` you now use:
-
-`org.junit.jupiter.api.Test`
