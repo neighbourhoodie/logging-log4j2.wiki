@@ -13,10 +13,10 @@ Update the import to
 
 For example:
 ```java
-# JUnit 4
+// JUnit 4
 assertTrue("No messages returned", messages != null && messages.size() > 0);
 
-# JUnit 5
+// JUnit 5
 assertTrue(messages != null && messages.size() > 0, "No messages returned");
 ```
 
