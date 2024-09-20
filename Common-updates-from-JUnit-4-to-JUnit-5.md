@@ -16,7 +16,7 @@ For example:
 # JUnit 4
 assertTrue("No messages returned", messages != null && messages.size() > 0);
 
-#Junit 5
+# JUnit 5
 assertTrue(messages != null && messages.size() > 0, "No messages returned");
 ```
 
