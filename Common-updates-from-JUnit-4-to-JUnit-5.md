@@ -65,6 +65,12 @@ Add imports:
 
 Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.class)`
 
+## AssertThat
+
+Since JUnit 5 does not directly provide `assertThat`, we switch to using `org.hamcrest.MatcherAssert.assertThat` from the hamcrest library.
+
+Replace `org.junit.Assert.assertThat` with `org.hamcrest.MatcherAssert.assertThat`
+
 ## ClassRule
 `@ClassRule` is [deprecated in Junit5](https://junit.org/junit5/docs/current/user-guide/#migrating-from-junit4-tips) and, unfortunately, the translation is not _straight forward_. It depends on the implementation. At the moment we have successfully migrated one of is usages in [this PR](https://github.com/neighbourhoodie/logging-log4j2/pull/2/files#diff-1efa97fc331dca7181bac5e18d3928d62996e2785969e1ac2a9c32a2227e7c0c)
 
