@@ -57,6 +57,8 @@ For example: `@Category(AsyncLoggers.class)` is replaced with `@Tag("AsyncLogger
 
 ## RunWith
 
+### MockitoJUnitRunner
+
 Add imports:
 
 `import org.mockito.junit.jupiter.MockitoExtension;`
@@ -64,6 +66,42 @@ Add imports:
 `import org.junit.jupiter.api.extension.ExtendWith;`
 
 Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.class)`
+
+### Parameterized
+
+- Replace `@RunWith(Parameterized.class)` with `@ParameterizedTest`. Also remove `@Test` as `@ParameterizedTest` will cover that.
+- Instead of `@Parameterized.Parameters`, use `@MethodSource` to supply the test parameters
+
+Example
+```java
+// JUnit 5
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import java.util.stream.Stream;
+
+public static Stream<String> data() {
+    return Stream.of("logger-config/LoggerConfig/", "logger-config/AsyncLoggerConfig/");
+}
+
+@ParameterizedTest(name = "{0}")
+@MethodSource("data")
+
+// JUnit 4
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
+import com.google.common.collect.ImmutableList;
+import java.util.List;
+
+@RunWith(Parameterized.class)
+@Parameterized.Parameters(name = "{0}")
+public static List<String> data() throws IOException {
+    return ImmutableList.of("logger-config/LoggerConfig/", "logger-config/AsyncLoggerConfig/");
+}
+
+@Test
+
+```
 
 ## AssertThat
 
