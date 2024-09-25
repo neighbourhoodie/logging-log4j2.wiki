@@ -71,6 +71,8 @@ Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.
 
 - Replace `@RunWith(Parameterized.class)` with `@ParameterizedTest`. Also remove `@Test` as `@ParameterizedTest` will cover that.
 - Instead of `@Parameterized.Parameters`, use `@MethodSource` to supply the test parameters
+- Remove the constructor, as JUnit 5 passes parameters directly to the test methods
+- The data() method now returns a Stream<>, which JUnit 5 uses for parameterized tests
 
 Example
 ```java
