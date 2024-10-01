@@ -1,3 +1,9 @@
+## Imports
+
+Make sure the imports are added as `static`.
+For example: 
+`import static org.junit.jupiter.api.Assertions.assertTrue;`
+
 ## Tests
 
 `@Test` remains the same. However instead of `org.junit.Test` you now use:
