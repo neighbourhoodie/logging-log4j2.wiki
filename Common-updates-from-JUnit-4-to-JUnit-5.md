@@ -1,7 +1,9 @@
 ## Imports
 
 Make sure the imports are added as `static`.
+
 For example: 
+
 `import static org.junit.jupiter.api.Assertions.assertTrue;`
 
 ## Tests
