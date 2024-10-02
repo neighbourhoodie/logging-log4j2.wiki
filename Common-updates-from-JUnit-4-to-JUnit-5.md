@@ -12,6 +12,20 @@ For example:
 
 `org.junit.jupiter.api.Test`
 
+### @Test(expected=...)
+@Test(expected = UnsupportedOperationException.class)
+public void ...() {
+  convertToEntity();
+}
+
+turns to 
+```
+ @Test
+    public void testConvertToEntityAttribute() {
+        assertThrows(UnsupportedOperationException.class, () -> this.converter.convertToEntityAttribute(null));
+    }
+```
+
 ## Assertions
 
 Update the import to 
