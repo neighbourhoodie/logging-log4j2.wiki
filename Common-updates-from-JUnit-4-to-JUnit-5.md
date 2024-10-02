@@ -20,10 +20,12 @@ public void ...() {
 
 turns to 
 ```
- @Test
-    public void testConvertToEntityAttribute() {
-        assertThrows(UnsupportedOperationException.class, () -> this.converter.convertToEntityAttribute(null));
-    }
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+@Test
+public void testConvertToEntityAttribute() {
+    assertThrows(UnsupportedOperationException.class, () -> this.converter.convertToEntityAttribute(null));
+}
 ```
 
 ## Assertions
