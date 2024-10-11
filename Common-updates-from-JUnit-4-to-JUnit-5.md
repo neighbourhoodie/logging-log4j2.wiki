@@ -43,6 +43,36 @@ assertTrue("No messages returned", messages != null && messages.size() > 0);
 assertTrue(messages != null && messages.size() > 0, "No messages returned");
 ```
 
+
+## AssertThat
+
+Since JUnit 5 does not directly provide `assertThat`, we switch to using `org.hamcrest.MatcherAssert.assertThat` from the hamcrest library.
+
+Replace `org.junit.Assert.assertThat` with `org.hamcrest.MatcherAssert.assertThat`
+Also import the Matchers:
+
+```
+import static org.hamcrest.Matchers.nullValue;
+import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.endsWith;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.emptyCollectionOf;
+import static org.hamcrest.Matchers.hasItemInArray;
+import static org.hamcrest.Matchers.hasKey;
+import static org.hamcrest.Matchers.hasEntry;
+import static org.hamcrest.Matchers.theInstance;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.empty;
+```
+
+
 ## Setup and Teardown
 ```
 import org.junit.jupiter.api.AfterEach
@@ -119,12 +149,6 @@ public static List<String> data() throws IOException {
 @Test
 
 ```
-
-## AssertThat
-
-Since JUnit 5 does not directly provide `assertThat`, we switch to using `org.hamcrest.MatcherAssert.assertThat` from the hamcrest library.
-
-Replace `org.junit.Assert.assertThat` with `org.hamcrest.MatcherAssert.assertThat`
 
 ## Rules
 ### ClassRule
