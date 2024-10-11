@@ -2,22 +2,16 @@
 
 https://www.baeldung.com/junit-5-migration
 
+## Basics
 
-## Imports
+Make sure the imports are added as **static**.
+To all `org.junit.` imports you have to add `jupiter.api` like:
+```
+import static org.junit.jupiter.api.Assertions.assertTrue;
+org.junit.jupiter.api.Test
+```
 
-Make sure the imports are added as `static`.
-
-For example: 
-
-`import static org.junit.jupiter.api.Assertions.assertTrue;`
-
-## Tests
-
-`@Test` remains the same. However instead of `org.junit.Test` you now use:
-
-`org.junit.jupiter.api.Test`
-
-### @Test(expected=...)
+#### @Test(expected=...)
 @Test(expected = UnsupportedOperationException.class)
 public void ...() {
   convertToEntity();
@@ -49,29 +43,21 @@ assertTrue("No messages returned", messages != null && messages.size() > 0);
 assertTrue(messages != null && messages.size() > 0, "No messages returned");
 ```
 
-## Before
-
-Import: `import org.junit.jupiter.api.BeforeEach`
-
+## Setup and Teardown
+```
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+```
 Replace `@Before` with `@BeforeEach`
-
-## BeforeClass
-
-Import: `import org.junit.jupiter.api.BeforeAll`
 
 Replace `@BeforeClass` with `@BeforeAll`
 
-## After
-
-Import: `import org.junit.jupiter.api.AfterEach`
-
 Replace `@After` with `@AfterEach`
 
-## AfterClass
-
-Import: `import org.junit.jupiter.api.AfterAll`
-
 Replace `@AfterClass` with `@AfterAll`
+
 
 ## Category
 
@@ -140,7 +126,8 @@ Since JUnit 5 does not directly provide `assertThat`, we switch to using `org.ha
 
 Replace `org.junit.Assert.assertThat` with `org.hamcrest.MatcherAssert.assertThat`
 
-## ClassRule
+## Rules
+### ClassRule
 `@ClassRule` is [deprecated in Junit5](https://junit.org/junit5/docs/current/user-guide/#migrating-from-junit4-tips) and, unfortunately, the translation is not _straight forward_. It depends on the implementation. At the moment we have successfully migrated one of is usages in [this PR](https://github.com/neighbourhoodie/logging-log4j2/pull/2/files#diff-1efa97fc331dca7181bac5e18d3928d62996e2785969e1ac2a9c32a2227e7c0c)
 
 I'll explain this example:
@@ -153,6 +140,22 @@ import org.apache.logging.log4j.core.test.junit.Named;
 
 @LoggerContextSource(value = "log4j2-jdbc-dbcp2.xml", timeout = 10)
 ```
+### Rule 
 
+#### ThreadContextStackRule
+
+Junit4:
+``
+public class ContextStackJsonAttributeConverterTest {
+    private ContextStackJsonAttributeConverter converter;
+
+    @Rule
+    public final ThreadContextStackRule threadContextRule = new ThreadContextStackRule();
+```
+junit5
+```
+@UsingThreadContextStack
+public class ContextStackJsonAttributeConverterTest {...}
+```
 Please update this section when they request changes for the PR we'll do in their side, to reflect the end result they are looking for.
 
