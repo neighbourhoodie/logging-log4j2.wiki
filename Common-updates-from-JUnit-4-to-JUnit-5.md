@@ -169,7 +169,7 @@ import org.apache.logging.log4j.core.test.junit.Named;
 #### ThreadContextStackRule
 
 Junit4:
-``
+```
 public class ContextStackJsonAttributeConverterTest {
     private ContextStackJsonAttributeConverter converter;
 
