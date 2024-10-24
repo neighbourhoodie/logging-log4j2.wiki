@@ -166,6 +166,115 @@ import org.apache.logging.log4j.core.test.junit.Named;
 ```
 ### Rule 
 
+> @Rule and @ClassRule no longer exist; superseded by @ExtendWith and @RegisterExtension.
+
+#### Turn into an Extention
+
+Some of the Rules can be turned into an Extention. James helped with that for the SecurityManagerTestRule and here is the example:
+https://github.com/neighbourhoodie/logging-log4j2/pull/9/commits/9d64a78d3f7e557e2f08cacf1468b0ed7659749f
+
+##### JUnit4 Rule: 
+
+```java
+package org.apache.logging.log4j.test.junit;
+
+import org.junit.rules.TestRule;
+import org.junit.runner.Description;
+import org.junit.runners.model.Statement;
+
+public class SecurityManagerTestRule implements TestRule {
+
+    public SecurityManagerTestRule(final SecurityManager securityManager) {
+        this.securityManager = securityManager;
+    }
+
+    private SecurityManager securityManagerBefore;
+    private final SecurityManager securityManager;
+
+    @Override
+    public Statement apply(final Statement base, final Description description) {
+        return new Statement() {
+            @Override
+            public void evaluate() throws Throwable {
+                before();
+                try {
+                    base.evaluate();
+                } finally {
+                    after();
+                }
+            }
+
+            private void after() {
+                System.setSecurityManager(securityManagerBefore);
+            }
+
+            private void before() {
+                securityManagerBefore = System.getSecurityManager();
+                System.setSecurityManager(securityManager);
+            }
+        };
+    }
+}
+
+```
+
+##### JUnit5 Extention:
+
+```java
+package org.apache.logging.log4j.test.junit;
+
+import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.junit.jupiter.api.extension.BeforeEachCallback;
+import org.junit.jupiter.api.extension.ExtensionContext;
+
+public class SecurityManagerExtension implements BeforeEachCallback, AfterEachCallback {
+    private SecurityManager securityManagerBefore;
+    private final SecurityManager securityManager;
+
+    public SecurityManagerExtension(final SecurityManager securityManager) {
+        this.securityManager = securityManager;
+    }
+
+    public void beforeEach(ExtensionContext ctx) {
+        securityManagerBefore = System.getSecurityManager();
+        System.setSecurityManager(securityManager);
+    }
+
+    public void afterEach(ExtensionContext ctx) {
+        System.setSecurityManager(securityManagerBefore);
+    }
+}
+
+```
+
+##### File Changes for Files that used the Rule:
+
+```diff
+diff --git a/log4j-api-test/src/test/java/org/apache/logging/log4j/util/LoaderUtilSecurityManagerTest.java b/log4j-api-test/src/test/java/org/apache/logging/log4j/util/LoaderUtilSecurityManagerTest.java
+index beb7cc345b..bb8365a92d 100644
+--- a/log4j-api-test/src/test/java/org/apache/logging/log4j/util/LoaderUtilSecurityManagerTest.java
++++ b/log4j-api-test/src/test/java/org/apache/logging/log4j/util/LoaderUtilSecurityManagerTest.java
+@@ -20,15 +20,15 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ 
+ import java.security.Permission;
+-import org.apache.logging.log4j.test.junit.SecurityManagerTestRule;
+-import org.junit.Rule;
+-import org.junit.Test;
++import org.apache.logging.log4j.test.junit.SecurityManagerExtension;
++import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.parallel.ResourceLock;
++import org.junit.jupiter.api.extension.RegisterExtension;
+ 
+ @ResourceLock("java.lang.SecurityManager")
+ public class LoaderUtilSecurityManagerTest {
+-    @Rule
+-    public final SecurityManagerTestRule rule = new SecurityManagerTestRule(new TestSecurityManager());
++    @RegisterExtension
++    public final SecurityManagerExtension ext = new SecurityManagerExtension(new TestSecurityManager());
+ 
+     private static class TestSecurityManager extends SecurityManager {
+```
 #### ThreadContextStackRule
 
 Junit4:
