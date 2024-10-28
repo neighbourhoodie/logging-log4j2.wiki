@@ -171,7 +171,7 @@ import org.apache.logging.log4j.core.test.junit.Named;
 #### Turn into an Extention
 
 Some of the Rules can be turned into an Extention. James helped with that for the SecurityManagerTestRule and here is the example:
-https://github.com/neighbourhoodie/logging-log4j2/pull/9/commits/9d64a78d3f7e557e2f08cacf1468b0ed7659749f
+https://github.com/neighbourhoodie/logging-log4j2/pull/9/commits/4d0c11afbf480cad2b672f10237d134f0c0aff41
 
 ##### JUnit4 Rule: 
 
