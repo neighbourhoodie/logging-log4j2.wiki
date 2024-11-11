@@ -124,7 +124,7 @@ public class LogEventFactoryTest {
 
 ## NoSqlDatabaseManagerTest
 
-```
+```java
 package org.apache.logging.log4j.core.appender.nosql;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
