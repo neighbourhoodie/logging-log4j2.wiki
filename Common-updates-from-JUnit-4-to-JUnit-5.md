@@ -180,6 +180,11 @@ public void beforeEach(@Named("list") final ListAppender appender) {
     this.listAppender = appender.clear();
 })
 ```
+If you need the `context` in a function, you can just pass it as a param:
+```java
+public void testNoUserSet(final LoggerContext context) {
+    final Logger logger = context.getLogger(getClass());
+```
 
 ### Rule 
 
