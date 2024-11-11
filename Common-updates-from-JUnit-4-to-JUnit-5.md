@@ -152,18 +152,35 @@ public static List<String> data() throws IOException {
 
 ## Rules
 ### ClassRule
-`@ClassRule` is [deprecated in Junit5](https://junit.org/junit5/docs/current/user-guide/#migrating-from-junit4-tips) and, unfortunately, the translation is not _straight forward_. It depends on the implementation. At the moment we have successfully migrated one of is usages in [this PR](https://github.com/neighbourhoodie/logging-log4j2/pull/2/files#diff-1efa97fc331dca7181bac5e18d3928d62996e2785969e1ac2a9c32a2227e7c0c)
+`@ClassRule` is [deprecated in Junit5](https://junit.org/junit5/docs/current/user-guide/#migrating-from-junit4-tips) and, unfortunately, the translation is not _straight forward_. It depends on the implementation.
 
-I'll explain this example:
-- Now the class has a new interface [`@LoggerContextSource`](https://github.com/neighbourhoodie/logging-log4j2/pull/2/files#diff-1efa97fc331dca7181bac5e18d3928d62996e2785969e1ac2a9c32a2227e7c0cR26), to which we pass the value of the config file (`value = "log4j2-jdbc-dbcp2.xml"`) and the `timeout` (the timeout value is from `LoggerContextRule.createShutdownTimeoutLoggerContextRule`)
-- In the test function, we no longer need to get the appender as it is provided as a parameter of the function. `@Named` is to specify which appender’s name you want to fetch. Before we did it like `final Appender appender = LCR.getAppender("databaseAppender");`, but now (I think) this function is inside the interface [`@LoggerContextSource`](https://github.com/neighbourhoodie/logging-log4j2/blob/2.x/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/LoggerContextSource.java), so we only need to specify the appender as a parameter in the test function `public void test(@Named("databaseAppender") final Appender appender) {`
+#### LoggerContextRule
+junit4
+```java
+import org.apache.logging.log4j.core.test.junit.LoggerContextRule;
+...
+private static final String CONFIG = "log4j2-pattern-layout-with-context.xml";
 
+@ClassRule
+public static LoggerContextRule context = new LoggerContextRule(CONFIG);
+
+public void testfun() {
+  listAppender = context.getRequiredAppender("list", ListAppender.class);
+  listAppender.clear();
+```
+
+junit5
 ```java
 import org.apache.logging.log4j.core.test.junit.LoggerContextSource;
 import org.apache.logging.log4j.core.test.junit.Named;
 
-@LoggerContextSource(value = "log4j2-jdbc-dbcp2.xml", timeout = 10)
+@LoggerContextSource(value = "log4j2-jdbc-dbcp2.xml")
+
+public void beforeEach(@Named("list") final ListAppender appender) {
+    this.listAppender = appender.clear();
+})
 ```
+
 ### Rule 
 
 > @Rule and @ClassRule no longer exist; superseded by @ExtendWith and @RegisterExtension.
