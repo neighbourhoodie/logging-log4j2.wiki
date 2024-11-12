@@ -169,7 +169,7 @@ public void testNoUserSet(final LoggerContext context) {
 #### Turn into an Extention
 
 Some of the Rules can be turned into an Extention. James helped with that for the SecurityManagerTestRule and here is the example:
-https://github.com/neighbourhoodie/logging-log4j2/pull/9/commits/4d0c11afbf480cad2b672f10237d134f0c0aff41
+https://github.com/neighbourhoodie/logging-log4j2/pull/9/commits/0519c80936ef780c3bce1357565c6774888d4323 or [in this PR](https://github.com/neighbourhoodie/logging-log4j2/pull/9)
 
 ##### JUnit4 Rule: 
 
