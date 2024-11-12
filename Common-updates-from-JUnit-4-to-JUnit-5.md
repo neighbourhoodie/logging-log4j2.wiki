@@ -4,13 +4,6 @@ https://www.baeldung.com/junit-5-migration
 
 ## Basics
 
-Make sure the imports are added as **static**.
-To all `org.junit.` imports you have to add `jupiter.api` like:
-```
-import static org.junit.jupiter.api.Assertions.assertTrue;
-org.junit.jupiter.api.Test
-```
-
 #### @Test(expected=...)
 @Test(expected = UnsupportedOperationException.class)
 public void ...() {
@@ -71,23 +64,6 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.empty;
 ```
-
-
-## Setup and Teardown
-```
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
-```
-Replace `@Before` with `@BeforeEach`
-
-Replace `@BeforeClass` with `@BeforeAll`
-
-Replace `@After` with `@AfterEach`
-
-Replace `@AfterClass` with `@AfterAll`
-
 
 ## Category
 
@@ -309,6 +285,8 @@ public class ContextStackJsonAttributeConverterTest {
 ```
 junit5
 ```
+import org.apache.logging.log4j.test.junit.UsingThreadContextStack;
+
 @UsingThreadContextStack
 public class ContextStackJsonAttributeConverterTest {...}
 ```
