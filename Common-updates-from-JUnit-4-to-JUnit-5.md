@@ -69,12 +69,20 @@ import static org.hamcrest.Matchers.empty;
 
 Remove `@Category` because JUnit 5 doesn't support categories like JUnit 4. Instead, it uses tags (`@Tag`), which you can adapt based on your requirements.
 
-Import `@Tag` like so:
-`import org.junit.jupiter.api.Tag;`
+**junit4**
+```java
+import org.junit.experimental.categories.Category;
 
-Then use `@Tag` as follows:
+@Category(Layouts.Yaml.class)
+public class Test {...}
+```
+**junit5**
+```java
+import org.junit.jupiter.api.Tag;
 
-For example: `@Category(AsyncLoggers.class)` is replaced with `@Tag("AsyncLoggers")`
+@Tag("Layouts.Yaml")`
+public class Test {...}
+```
 
 ## RunWith
 
