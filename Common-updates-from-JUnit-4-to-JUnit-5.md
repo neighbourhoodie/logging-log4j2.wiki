@@ -5,13 +5,15 @@ https://www.baeldung.com/junit-5-migration
 ## Basics
 
 #### @Test(expected=...)
+junit4
+```java
 @Test(expected = UnsupportedOperationException.class)
 public void ...() {
   convertToEntity();
 }
-
-turns to 
 ```
+turns to 
+```java
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Test
