@@ -46,7 +46,7 @@ Since JUnit 5 does not directly provide `assertThat`, we switch to using `org.ha
 Replace `org.junit.Assert.assertThat` with `org.hamcrest.MatcherAssert.assertThat`
 Also import the Matchers:
 
-```
+```java
 import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.hasSize;
@@ -105,21 +105,8 @@ Replace `@RunWith(MockitoJUnitRunner.class)` with `@ExtendWith(MockitoExtension.
 - Remove the constructor, as JUnit 5 passes parameters directly to the test methods
 - The data() method now returns a Stream<>, which JUnit 5 uses for parameterized tests
 
-Example
+junit4
 ```java
-// JUnit 5
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
-import java.util.stream.Stream;
-
-public static Stream<String> data() {
-    return Stream.of("logger-config/LoggerConfig/", "logger-config/AsyncLoggerConfig/");
-}
-
-@ParameterizedTest(name = "{0}")
-@MethodSource("data")
-
-// JUnit 4
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -133,6 +120,20 @@ public static List<String> data() throws IOException {
 }
 
 @Test
+...
+```
+junit5
+```java
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import java.util.stream.Stream;
+
+public static Stream<String> data() {
+    return Stream.of("logger-config/LoggerConfig/", "logger-config/AsyncLoggerConfig/");
+}
+
+@ParameterizedTest(name = "{0}")
+@MethodSource("data")
 
 ```
 
