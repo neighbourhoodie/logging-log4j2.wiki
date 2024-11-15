@@ -1,5 +1,148 @@
 # core-test
 
+## RollingAppenderNoUnconditionalDeleteTest
+
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+// package org.apache.logging.log4j.core.appender.rolling.RollingAppenderNoUnconditionalDeleteTest;
+package org.apache.logging.log4j.core.appender.rolling;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.File;
+import java.nio.charset.Charset;
+import java.nio.file.Files;
+import java.util.Arrays;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Stream;
+// import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.Logger;
+import org.apache.logging.log4j.core.LoggerContext;
+
+import org.apache.logging.log4j.core.test.junit.LoggerContextSource;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+// import org.junit.jupiter.api.Rule;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.apache.logging.log4j.core.test.junit.ReconfigurationPolicy;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.provider.MethodSource;
+
+// import org.junit.jupiter.api.runner.RunWith;
+// import org.junit.jupiter.api.runners.Parameterized;
+
+/**
+ * reconfigure = ReconfigurationPolicy.AFTER_EACH
+ */
+@LoggerContextSource(timeout = 10)
+public class RollingAppenderNoUnconditionalDeleteTest {
+
+    private File directory;
+
+    static Stream<Arguments> data() {
+        return Stream.of(
+            Arguments.of("log4j-rolling-with-custom-delete-unconditional1.xml", "target/rolling-unconditional-delete1/test"),
+            Arguments.of("log4j-rolling-with-custom-delete-unconditional2.xml", "target/rolling-unconditional-delete2/test"),
+            Arguments.of("log4j-rolling-with-custom-delete-unconditional3.xml", "target/rolling-unconditional-delete3/test")
+        );
+    }
+
+    @ParameterizedTest(name = "{0} \u2192 {1}")
+    @MethodSource("data")
+    // @LoggerContextSource(timeout = 10)
+    public void testAppender(String configFile, String dir, LoggerContext ctx) throws Exception {
+        this.directory = new File(dir);
+        // file shuld not be deleted
+        //  main ERROR Missing Delete conditions: unconditional Delete not supported
+        deleteDir();
+        deleteDirParent();
+        ctx = new LoggerContext(configFile);
+        System.out.println("#### ctx.getName() ### " + ctx.getName());
+        // LoggerContext loggerContext = new LoggerContext(configFile);
+        System.out.println("######## directory #####" + directory);
+        // Initialize LoggerContext
+        // LoggerContext loggerContext = Configurator.initialize("TestContext", configFile);
+        Logger logger = ctx.getLogger(RollingAppenderNoUnconditionalDeleteTest.class.getName());
+
+        //  // Ensure directory is created before test
+        if (!directory.exists() && !directory.mkdirs()) {
+            System.out.println("#### failed ### " + directory.getAbsolutePath());
+        }
+
+        final int LINECOUNT = 18; // config has max="100"
+        for (int i = 0; i < LINECOUNT; ++i) {
+            // 30 chars per message: each message triggers a rollover
+            logger.debug("This is a test message number " + i); // 30 chars:
+             System.out.println("Logging message: " + i);
+             // After logging, explicitly flush if necessary
+
+        }
+        Thread.sleep(100); // Allow time for rollover to complete
+        // System.out.println("Directory path: " + directory.getAbsolutePath());
+
+        System.out.println("#### directory exists ### " + directory.exists());
+        System.out.println("#### directory length ###" + directory.listFiles().length);
+        // System.out.println("#### this.directory ###" + this.directory);
+        assertTrue(directory.exists(), "Dir " + directory + " should exist");
+        assertTrue(directory.listFiles().length > 0, "Dir " + directory + " should contain files");
+
+        int total = 0;
+        for (final File file : directory.listFiles()) {
+            final List<String> lines = Files.readAllLines(file.toPath(), Charset.defaultCharset());
+            total += lines.size();
+        }
+        assertEquals(LINECOUNT - 1, total, "rolled over lines");
+    }
+
+    private void deleteDir() {
+        deleteDir(directory);
+    }
+
+    private void deleteDirParent() {
+        deleteDir(directory.getParentFile());
+    }
+
+    private void deleteDir(final File dir) {
+        // System.out.println("#### deleteDir #########");
+        // System.out.println("#### deleteDir exists ####" + dir.exists());
+          if (dir.exists()) {
+            for (File file : dir.listFiles()) {
+                file.delete();
+            }
+            dir.delete();
+        }
+        // if (dir.exists()) {
+        //     final File[] files = dir.listFiles();
+        //     for (final File file : files) {
+        //         file.delete();
+        //     }
+        //     dir.delete();
+        // }
+    }
+}
+
+```
+
 ## RoutesScriptAppenderTest
 
 ```java
